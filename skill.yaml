@@ -1,0 +1,5 @@
+name: "papis_research_automation"
+title: "Papis Research Automation"
+description: "Take a research statement, break it into search terms, screen papers by title and abstract only, check venues, save the kept papers in Papis, extract only the six key parts, re-search each limitation, find public datasets, and deliver LaTeX then PDF."
+category: "Work and knowledge"
+include_in_prompt: true
