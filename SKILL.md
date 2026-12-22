@@ -72,9 +72,9 @@
 
 - Save every kept paper in Papis, which the user calls puppies or publix.
 
-- Papis lives at `~/workspace/papis-venv/bin/papis` and its library lives at `~/workspace/research-library/papis-library`.
+- Find Papis first (`which papis` or an existing venv). If it is not installed, install it lightweight in a venv (`python3 -m venv ~/workspace/papis-venv && ~/workspace/papis-venv/bin/pip install papis`) and point its library at a folder the user chooses, for example `~/workspace/research-library/papis-library`. Never assume another person's paths exist.
 
-- Read the Papis connector doc before you add anything, and follow its commands there.
+- If a Papis connector doc exists in this workspace, read it before you add anything; otherwise use the Papis CLI directly.
 
 - Add each paper by DOI, arXiv ID, or PMID, metadata only, unless the user supplied a PDF file.
 
@@ -160,9 +160,9 @@
 
 - Keep the LaTeX file as the deliverable when the PDF cannot be compiled, and say exactly why the PDF did not work and what would be needed to make it work.
 
-- In this VM the PDF is rendered with fpdf2 from the LaTeX content, not a true TeX compile, because Tectonic 0.15.0 is installed at ~/workspace/bin/tectonic but its first run must download a TeX bundle from relay.fullyjustified.net and that connection times out from this VM. Do not retry Tectonic as the only route.
+- If no working TeX engine is available, render the PDF with fpdf2 from the LaTeX content and say plainly that it is not a true TeX compile. Do not rely on a Tectonic binary or bundle download being present.
 
-- Render the PDF with the script at ~/workspace/custom-skills/papis_research_automation/scripts/tex_to_pdf.py, using the Python venv at ~/workspace/pdf-venv, which holds fpdf2 2.9.0 and pypdf.
+- Render the PDF with `scripts/tex_to_pdf.py` from this skill folder, using a Python venv that holds fpdf2 and pypdf (create one lightweight venv if none exists: `python3 -m venv ~/workspace/pdf-venv && ~/workspace/pdf-venv/bin/pip install fpdf2 pypdf`).
 
 - Run the renderer with the LaTeX file, the references file, and the output PDF path, then verify the PDF with pdfinfo and by extracting its text and checking the title and the cited papers are present.
 
@@ -202,27 +202,10 @@
 
 ## Available connectors
 
-- [OpenAlex](~/workspace/custom-connectors/custom.openalex/CONNECTOR.md) for broad paper search with structured metadata and citations.
-
-- [Crossref](~/workspace/custom-connectors/custom.crossref/CONNECTOR.md) for DOI metadata and venue checks.
-
-- [Semantic Scholar](~/workspace/custom-connectors/custom.semantic-scholar/CONNECTOR.md) for paper search with abstracts and citation counts. It is keyless and often returns a rate limit error from this shared IP, so use OpenAlex first.
-
-- [arXiv](~/workspace/custom-connectors/custom.arxiv/CONNECTOR.md) for preprints in AI, physics, maths and computer science.
-
-- [PubMed](~/workspace/custom-connectors/custom.pubmed/CONNECTOR.md) for biomedical and life science papers.
-
-- [Europe PMC](~/workspace/custom-connectors/custom.europe-pmc/CONNECTOR.md) for biomedical papers with full text links.
-
-- [DOAJ](~/workspace/custom-connectors/custom.doaj/CONNECTOR.md) for open access journal articles.
-
-- [Unpaywall](~/workspace/custom-connectors/custom.unpaywall/CONNECTOR.md) for checking whether a paper is open access. It needs the user real email with each check.
-
-- [Papis](~/workspace/custom-connectors/custom.papis/CONNECTOR.md) for storing, listing, searching, and exporting the kept papers as BibTeX.
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- Search for a connector for each source before assuming one exists: OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC, DOAJ, Unpaywall, and Papis.
+- Use `muse.connector_search` to find connectors and `muse.skill_search` to find related skills.
+- If no connector exists for a source, use its public website or public API through the browser instead, and say which route you used. Semantic Scholar keyless access often rate-limits, so prefer OpenAlex first. Unpaywall needs the user's real email with each check.
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up, or build a custom connector.
 
 ## Websites
 
